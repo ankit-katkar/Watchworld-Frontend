@@ -1,0 +1,195 @@
+.container-fluid {
+  padding: 2% 6%;
+  margin: 0%;
+}
+
+.heading {
+  font-size: 22px;
+  font-family: 'Poppins-SemiBold' !important;
+}
+
+.upload-file-container {
+  align-items: center;
+  text-align: center;
+  padding-top: 20px;
+  padding-bottom: 10px;
+  border-radius: 10px;
+}
+
+.upload-file-container p {
+  font-size: 14px;
+  font-family: 'Poppins-Regular' !important;
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.browse-btn {
+  width: 94px;
+  height: 37px;
+  background-color: #fff;
+  border: 1px solid #919191;
+  font-size: 12px;
+  font-family: 'Poppins-Regular' !important;
+  border-radius: 6px;
+}
+
+.upload-box {
+  border: 1px dashed #979797;
+  background-color: #fff;
+  border-radius: 10px;
+  width: 100%;
+}
+
+.uploadedFileNameSuccessMsg {
+  font-size: 14px;
+  font-family: 'Poppins-Regular' !important;
+}
+
+.uploadedFileName label{
+  font-size: 12px;
+  font-family: 'Poppins-Regular' !important;
+  color: blue;
+}
+
+.cussessContent {
+  display: flex;
+  padding: 20px;
+}
+
+.successImage img {
+  width: 100%;
+}
+
+.success-info {
+  padding-left: 6px;
+}
+
+.uploadedFileName label span{
+  font-size: 16px;
+  color: blue;
+}
+
+.input-lable{
+  font-size: 13px;
+  font-family: 'Poppins-SemiBold' !important;
+  margin-top: 10px;
+}
+
+.addBtn{
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.addBtn button{
+  padding: 10px 30px 10px 20px;
+  font-size: 14px;
+  font-family: 'Poppins-Regular' !important;
+  background-color: #000;
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.cardBox {
+  background: var(--unnamed-color-ffffff) 0% 0% no-repeat padding-box;
+  background: #ffffff 0% 0% no-repeat padding-box;
+  box-shadow: 0px 3px 6px #00000029;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 10px;
+}
+
+.validField{
+    color: red;
+    font-size: 12px;
+    font-family: 'Poppins-Regular' !important;
+}
+
+.edit_icon{
+  font-size: 16px;
+  margin-right: 5px;
+}
+
+.number_input {
+    display: flex;
+    align-items: center;
+}
+
+.country-code {
+    position: absolute;
+    left: 10px;
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+    color: #555;
+    margin-top: 1px;
+}
+
+.number_input input {
+    padding-left: 20px;
+}
+
+.imgCardContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start;
+  max-width: calc((100px + 20px) * 6);
+  margin-left: 20px;
+}
+
+.imgCard {
+  width: 100px;
+  height: 100px;
+  background-color: #fff;
+  box-shadow: 0px 3px 6px #00000029;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .imgWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 4px;
+      padding: 10px;
+    }
+
+    .close-icon {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      background-color: #fff;
+      padding: 4px;
+      border-radius: 50%;
+
+      &:hover {
+        color: rgba(255, 0, 0, 0.7);
+      }
+    }
+  }
+}
+
+.upload-box.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+

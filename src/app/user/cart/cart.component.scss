@@ -1,0 +1,184 @@
+.container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.pathUrl {
+    font-size: 12px;
+    color: gray;
+}
+
+.content-box,
+.bullingCard {
+    padding: 10px 20px;
+    border: 1px solid #ebebeb;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.cart-items {
+    border-bottom: 1px solid #ebebeb;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.cart-items:last-child {
+    border-bottom: none;
+}
+
+.productImage {
+    width: 60%;
+    margin-top: 10px;
+}
+
+.brandName {
+    font-size: 12px;
+    color: rgb(163, 163, 163);
+    font-family: 'Poppins-Regular' !important;
+}
+
+.productName {
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+    max-width: 100%;
+    margin-top: -1px;
+    cursor: pointer;
+}
+
+.productPrice {
+    font-size: 19px;
+    font-family: 'Poppins-SemiBold' !important;
+    margin-top: 6px;
+}
+
+.quantityBtnGroup {
+    display: flex;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.minusQuantity,
+.plusQuantity {
+    height: 32px;
+    width: 34px;
+    font-family: 'Poppins-Regular' !important;
+    font-size: 20px;
+    background-color: #fff;
+    border: 0.5px solid rgb(185, 185, 185);
+
+}
+
+.minusQuantity {
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+}
+
+.plusQuantity {
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+
+.quantityBtnGroup input {
+    height: 32px;
+    width: 50px;
+    text-align: center;
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+    outline: none;
+    border-radius: 0%;
+    border-top: 1px solid rgb(185, 185, 185);
+    border-bottom: 1px solid rgb(185, 185, 185);
+    border-right: none;
+    border-left: none;
+}
+
+.productColor {
+    padding-left: 40px;
+    font-size: 13px;
+    font-weight: 550;
+    font-family: 'Poppins-SemiBold' !important;
+}
+
+.productColor span {
+    font-weight: 500;
+    font-family: 'Poppins-Regular' !important;
+}
+
+.removeProductIcon {
+    float: right;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.orderSummary,
+.orderValue,
+.orderShipping,
+.orderGrandTotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hr {
+    border-bottom: 1px solid #ebebeb;
+}
+
+.orderSummary p {
+    font-size: 14px;
+    font-family: 'Poppins-SemiBold' !important;
+    margin-top: 10px;
+    padding: 0px 10px 0px 10px;
+}
+
+.orderValue {
+    margin-top: 16px;
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+    color: gray;
+    padding: 0px 10px 0px 10px;
+}
+
+.orderShipping p {
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+    color: gray;
+    padding: 0px 10px 0px 10px;
+}
+
+.orderGrandTotal {
+    margin-top: 16px;
+    font-family: 'Poppins-Bold' !important;
+    font-size: 14px;
+    padding: 0px 10px 0px 10px;
+}
+
+.checkoutBtn {
+    margin-top: 20px;
+}
+
+.checkoutBtn button {
+    font-size: 14px;
+    font-family: 'Poppins-Medium' !important;
+    background-color: #000;
+    color: #fff;
+    width: 100%;
+    border-radius: 4px;
+    padding: 20px 20px;
+}
+
+.bullingCard {
+    position: sticky;
+    top: 20px;
+}
+
+.dataNotFound{
+    text-align: center;
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+}

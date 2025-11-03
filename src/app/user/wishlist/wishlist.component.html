@@ -1,0 +1,35 @@
+<div class="container-fluid">
+  <ion-row>
+    <ion-col size="3">
+      <div class="userNameCardBox">
+        <div class="userName">Hi {{loggedInUserName}}</div>
+      </div>
+    </ion-col>
+    <ion-col size="9">
+      <ion-row>
+        <ion-col size="3" *ngFor="let data of getProductsData; let i = index">
+          <div class="imageCardBox">
+            <div class="removeWeishlistItemIcon">
+              <span (click)="onClickRemoveItemById(data.productId)" class="material-icons">close</span>
+            </div>
+            <div class="card-content">
+              <div class="productImg">
+                <img (click)="onClickViewProductDetails(data.productId)" src="{{data.imageUrl}}" alt="">
+              </div>
+              <div class="productInfo" (click)="onClickViewProductDetails(data.productId)">
+                <div class="brandName">{{data.productBrandName}}</div>
+                <div class="productName">{{data.productName}}</div>
+                <div class="productPrice"><span>&#8377;&nbsp;</span>{{data.productPrice | number:'1.0-0' }}.00</div>
+              </div>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+  <div>
+    <ion-row>
+
+    </ion-row>
+  </div>
+</div>

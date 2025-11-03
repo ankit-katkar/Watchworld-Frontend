@@ -1,0 +1,100 @@
+.container-fluid {
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background-color: #000;
+}
+
+.padding {
+    padding: 5% 8%;
+}
+
+.Footer-Info {
+    cursor: pointer;
+}
+
+.Footer-logo {
+    font-size: 36px;
+    color: #fff;
+    font-family: 'Poppins-SemiBold' !important;
+}
+
+.Footer-Info p {
+    font-size: 18px;
+    color: #fff;
+    font-family: 'Poppins-SemiBold' !important;
+}
+
+.Footer-Info a {
+    font-size: 13px;
+    line-height: 35px;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Poppins-Regular' !important;
+}
+
+.hr {
+    background-color: #fff;
+    padding: 0%;
+}
+
+.Copyright {
+    padding-bottom: 1%;
+    text-align: center;
+    font-size: 0.9vw;
+    color: #fff;
+}
+
+@media only screen and (max-width: 800px) {
+    .padding {
+        padding: 5% 5% 5% 5%;
+    }
+
+    .Footer-Info {
+        text-align: center;
+    }
+
+    .Footer-Info p {
+        font-size: 3.2vw;
+        margin-top: 15%;
+    }
+
+    .Footer-Info a {
+        font-size: 2vw;
+    }
+
+    .Copyright {
+        text-align: center;
+        padding: 0%;
+        font-size: 2vw;
+    }
+}
+
+@media only screen and (max-width: 500px) {
+    .padding {
+        padding: 5% 2% 5% 2%;
+    }
+
+    .Footer-Info {
+        text-align: center;
+    }
+
+    .Footer-Info h3 {
+        font-size: 10vw;
+    }
+
+    .Footer-Info p {
+        font-size: 6vw;
+        margin-top: 15%;
+    }
+
+    .Footer-Info a {
+        font-size: 4vw;
+    }
+
+    .Copyright {
+        text-align: center;
+        padding: 0%;
+        font-size: 3.5vw;
+    }
+}

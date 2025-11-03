@@ -1,0 +1,283 @@
+<div class="container">
+  <ion-row>
+    <ion-col size="12">
+      <div class="pathUrl">home > checkout</div>
+    </ion-col>
+  </ion-row>
+  <ion-row>
+    <ion-col size="12">
+      <div class="card-process">
+        <div class="card-process-item">
+          <span class="material-icons" [ngClass]="checkAddress ? 'checkActive' : 'checkInActive'">
+            {{ checkAddress ? 'check_circle' : 'highlight_off' }}
+          </span>
+          <span [ngClass]="checkAddress ? 'checkActive' : 'checkInActive'" class="method-text cp"
+            (click)="goToAddAddressPage()">Add address</span>
+        </div>
+
+        <div class="checkBorder"></div>
+
+        <div class="card-process-item">
+          <span class="material-icons" [ngClass]="checkPayment ? 'checkActive' : 'checkInActive'">
+            {{ checkPayment ? 'check_circle' : 'highlight_off' }}
+          </span>
+          <span [ngClass]="checkPayment ? 'checkActive' : 'checkInActive'" class="method-text">Payment</span>
+        </div>
+      </div>
+
+
+
+    </ion-col>
+  </ion-row>
+  <ion-row>
+    <ion-col size-lg="8" size-md="8" size-sm="12" size-xs="12">
+      <div class="content-box">
+        <ion-row>
+          <ion-col size="12">
+            <div class="cardBox">
+              <div class="userName">Hello {{loggedInUserName | titlecase }}</div>
+              <div class="userContact"> {{loggedInUserContactNumber}} </div>
+            </div>
+          </ion-col>
+        </ion-row>
+        <form *ngIf="!checkAddress" [formGroup]="setUserAddressForm">
+          <ion-row>
+            <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+              <label class="input-lable">First Name <span class="red">*</span></label>
+              <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                <input matInput type="text" name="firstName" placeholder="Enter your first name"
+                  formControlName="firstName">
+              </mat-form-field>
+              <div class="validField"
+                *ngIf="formSubmitted && setUserAddressForm.controls['firstName'].hasError('required')">
+                First name is required
+              </div>
+            </ion-col>
+
+            <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+              <label class="input-lable">Last Name <span class="red">*</span></label>
+              <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                <input matInput type="text" name="lastName" placeholder="Enter your last name"
+                  formControlName="lastName">
+              </mat-form-field>
+              <div class="validField"
+                *ngIf="formSubmitted && setUserAddressForm.controls['lastName'].hasError('required')">
+                Last name is required
+              </div>
+            </ion-col>
+
+            <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+              <label class="input-lable"> Mobile Number <span class="red">*</span></label>
+              <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                <input matInput type="number" name="mobileNumber" placeholder="Enter your mobile number"
+                  formControlName="userContactNumber">
+              </mat-form-field>
+              <div class="validField"
+                *ngIf="formSubmitted && setUserAddressForm.controls['userContactNumber'].hasError('required')">
+                Contact number is required
+              </div>
+            </ion-col>
+
+            <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+              <label class="input-lable">Alternate Mobile Number </label>
+              <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                <input matInput type="number" name="alternateMobileNubmer"
+                  placeholder="Enter your alternate mobile number" formControlName="userAlternateContactNumber">
+              </mat-form-field>
+            </ion-col>
+
+            <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+              <label class="input-lable"> Pincode <span class="red">*</span></label>
+              <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                <input matInput type="number" name="pincode" placeholder="Enter your pincode" formControlName="pincode">
+              </mat-form-field>
+              <div class="validField"
+                *ngIf="formSubmitted && setUserAddressForm.controls['pincode'].hasError('required')">
+                Pincode is required
+              </div>
+            </ion-col>
+
+            <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+              <label class="input-lable"> State <span class="red">*</span></label>
+              <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                <input matInput type="text" name="lastName" placeholder="Enter your state" formControlName="state">
+              </mat-form-field>
+              <div class="validField"
+                *ngIf="formSubmitted && setUserAddressForm.controls['state'].hasError('required')">
+                State is required
+              </div>
+            </ion-col>
+
+            <ion-col size-lg="12" size-md="12" size-sm="12" size-xs="12">
+              <label class="input-lable"> Address <span class="red">*</span></label>
+              <mat-form-field class="w-100 mat-input-style mt-6">
+                <textarea matInput placeholder="Enter your address" rows="3" formControlName="userAddress"></textarea>
+              </mat-form-field>
+              <div class="validField"
+                *ngIf="formSubmitted && setUserAddressForm.controls['userAddress'].hasError('required')">
+                Address is required
+              </div>
+            </ion-col>
+
+            <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+              <label class="input-lable"> City <span class="red">*</span></label>
+              <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                <input matInput type="text" name="city" placeholder="Enter your city" formControlName="city">
+              </mat-form-field>
+              <div class="validField" *ngIf="formSubmitted && setUserAddressForm.controls['city'].hasError('required')">
+                City is required
+              </div>
+            </ion-col>
+
+            <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+              <label class="input-lable"> Landmark <span class="red">*</span></label>
+              <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                <input matInput type="text" name="landmark" placeholder="Enter your landmark"
+                  formControlName="landmark">
+              </mat-form-field>
+              <div class="validField"
+                *ngIf="formSubmitted && setUserAddressForm.controls['landmark'].hasError('required')">
+                Landmark is required
+              </div>
+            </ion-col>
+          </ion-row>
+        </form>
+
+        <ng-container *ngIf="checkAddress">
+          <ion-row>
+            <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12" class="Br-1">
+              <mat-radio-group [(ngModel)]="selectedPaymentMethod" aria-label="Select payment method"
+                (change)="onCheckPaymentMethod()">
+                <div class="payment-method-container" *ngFor="let method of paymentMethods">
+                  <div class="UPI-containt">
+                    <mat-radio-button [value]="method.value">
+                      <div class="content-info-box">
+                        <span class="material-symbols-outlined">{{ method.icon }}</span>
+                        <div class="content-info">
+                          <span class="payment-method-name">{{ method.name }}</span><br>
+                          <span class="payment-method-info">{{ method.description }}</span>
+                        </div>
+                      </div>
+                    </mat-radio-button>
+                  </div>
+                </div>
+              </mat-radio-group>
+            </ion-col>
+            <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+              <div class="selected-payment-method-container" *ngIf="selectedPaymentMethod == 'checkUPI'">
+                <ion-row class="selectedUPIMethod">
+                  <ion-col size-lg="12" size-md="12" size-sm="12" size-xs="12">
+                    <form>
+                      <label class="input-lable">UPI Id <span class="red">*</span></label>
+                      <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                        <input matInput type="text" name="upiId" placeholder="Enter your UPI ID" [(ngModel)]="cehckUpi"
+                          (input)="checkUpiIdValid($event)">
+                      </mat-form-field>
+                      <div class="validField" *ngIf="isCheckValidUpiId">
+                        UPI id is required
+                      </div>
+                    </form>
+                  </ion-col>
+                  <ion-col size-lg="12" size-md="12" size-sm="12" size-xs="12">
+                    <div class="verifyUpiPaymentBtn" (click)="isCheckValidUpi(cehckUpi)"><button>Verify</button></div>
+                  </ion-col>
+                </ion-row>
+              </div>
+
+              <div class="selected-payment-method-container" *ngIf="selectedPaymentMethod == 'checkCreditCard'">
+                <ion-row class="selectedUPIMethod">
+                  <ion-col size-lg="12" size-md="12" size-sm="12" size-xs="12">
+                    <label class="input-lable">Enter Card Number <span class="red">*</span></label>
+                    <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                      <input matInput type="number" name="Card number" placeholder="XXXX XXXX XXXX XXXX"
+                        [(ngModel)]="cardNumber" (input)="isCheckValidCardNumber($event)">
+                    </mat-form-field>
+                    <div class="validField" *ngIf="checkValidCardNumber">
+                      Card number is required
+                    </div>
+                  </ion-col>
+
+                  <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+                    <label class="input-lable">Valid To <span class="red">*</span></label>
+                    <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                      <input matInput type="text" name="validTo" placeholder="MM / YY"  maxlength="7"
+                        [(ngModel)]="validToDate" (input)="isCheckCardValidTo($event)">
+                    </mat-form-field>
+                    <div class="validField" *ngIf="isCheckCardValidToDate">
+                      Card validity is required
+                    </div>
+                  </ion-col>
+
+                  <ion-col size-lg="6" size-md="6" size-sm="12" size-xs="12">
+                    <label class="input-lable">CVV <span class="red">*</span></label>
+                    <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+                      <input matInput type="password" name="cvv" placeholder="CVV" [(ngModel)]="cardCvvCode"
+                        (input)="isCheckValidCardCvvCode($event)"  maxlength="3">
+                    </mat-form-field>
+                    <div class="validField" *ngIf="isCheckValidCardCvv">
+                      CVV is required
+                    </div>
+                  </ion-col>
+                  <ion-col size-lg="12" size-md="12" size-sm="12" size-xs="12">
+                    <div class="verifyUpiPaymentBtn" (click)="isVerifyBankCard()"><button>Verify</button></div>
+                  </ion-col>
+                </ion-row>
+              </div>
+
+              <div class="selected-payment-method-container" *ngIf="selectedPaymentMethod == 'checkNetBanking'">
+                <ion-row class="selectedNetBankingMethod">
+                  <ion-col size-lg="12" size-md="12" size-sm="12" size-xs="12">
+                    <mat-radio-group [(ngModel)]="selectedBankName" aria-label="Select bank name">
+                      <div class="bank-Name-container" *ngFor="let data of bankDetailsData">
+                        <div class="UPI-containt">
+                          <mat-radio-button [value]="data.bankName">
+                            <div class="content-info-box">
+                              <span class="material-symbols-outlined">{{ data.icon }}</span>
+                              <div class="content-info">
+                                <span class="payment-method-name">{{ data.bankName }}</span><br>
+                              </div>
+                            </div>
+                          </mat-radio-button>
+                        </div>
+                      </div>
+                    </mat-radio-group>
+                  </ion-col>
+                  <ion-col size-lg="12" size-md="12" size-sm="12" size-xs="12">
+                    <div class="verifyUpiPaymentBtn" (click)="isVerifyNetBanking()"><button>Verify</button></div>
+                  </ion-col>
+                </ion-row>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ng-container>
+      </div>
+    </ion-col>
+    <ion-col size-lg="4" size-md="4" size-sm="12" size-xs="12">
+      <div class="bullingCard">
+        <div class="orderSummary">
+          <p>Order Summary <span>(0 Items)</span></p>
+        </div>
+        <div class="hr"></div>
+        <div class="orderValue">
+          <p>Order Value</p>
+          <p> <span>&#8377;</span> 00 </p>
+        </div>
+        <div class="orderShipping">
+          <p>Shipping</p>
+          <p> <span>&#8377;</span> 00 </p>
+        </div>
+        <div class="hr"></div>
+        <div class="orderGrandTotal">
+          <p>Grand Total</p>
+          <p><span>&#8377;</span> 00 </p>
+        </div>
+
+        <div class="checkoutBtn">
+          <button *ngIf="!checkAddress" (click)="procceedToPayment()">Proceed to Payment</button>
+          <button *ngIf="checkAddress" [disabled]="isDisabledPlaceOrderBtn"
+            [ngClass]="{ 'disabled-btn': isDisabledPlaceOrderBtn }">Place Order</button>
+        </div>
+      </div>
+    </ion-col>
+  </ion-row>
+</div>

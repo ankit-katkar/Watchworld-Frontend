@@ -1,0 +1,62 @@
+<div class="container-fluid">
+  <div class="login-card">
+    <ion-row>
+      <ion-col size="12">
+        <div class="headingText">Login</div>
+      </ion-col>
+    </ion-row>
+    <form *ngIf="isShowNumberVerification">
+      <ion-row>
+        <ion-col size="12">
+          <label class="form_lable">Mobile Number</label>
+          <div class="number_input">
+            <span class="country-code">+91</span>
+            <input type="number" placeholder="Enter Mobile Number" name="contactNumber" 
+            (blur)="isCheckValidContactNumber()" [(ngModel)]="userContactNumber"
+              class="inputstyle font_regular olnone form-control mt-10" />
+          </div>
+          <div class="inputError" *ngIf="isValidCantactNumber != ''">{{isValidCantactNumber}}</div>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="12">
+          <div class="button-container">
+            <button class="OtpButton" (click)="onClickRequestOTP()">Request OTP</button>
+          </div>
+            <div class="create-account">Don't have any account? 
+              <span (click)="onClickCreateAccount()">Create account</span>
+            </div>
+        </ion-col>
+      </ion-row>
+    </form>
+
+    <form *ngIf="isShowVerifyOtpVerification">
+      <ion-row>
+        <ion-col>
+          <div class="number-info">
+            <div>Please enter the OTP sent to</div>
+            <div><span class="userPhoneNumber">{{getContactNumber}}</span>
+              <span class="changeNumber">change number</span>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+      <ion-row class="otp-container">
+        <ion-col size="2" *ngFor="let digit of otpDigits; let i = index" >
+          <input type="text" maxlength="1" class="otp-input" [(ngModel)]="otp[i]" name="otp{{ i }}" inputmode="numeric"
+            pattern="[0-9]*" (input)="onInput($event, i)" />
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col size="12">
+          <div class="button-container">
+            <button class="OtpButton" (click)="Login()">Verify OTP</button>
+          </div>
+            <div class="resend-code" (click)="onClickRequestOTP()">Not received your code. <span>Resend code</span></div>
+        </ion-col>
+      </ion-row>
+    </form>
+
+  </div>
+</div>

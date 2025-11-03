@@ -1,0 +1,252 @@
+<div class="container-fluid">
+  <ion-row>
+    <ion-col size="12">
+      <div class="heading"> <span (click)="goToHomePage()" class="cp">Seller</span>\ Add Product</div>
+    </ion-col>
+  </ion-row>
+
+  <div class="cardBox">
+    <form [formGroup]="addProductForm">
+      <ion-row class="vertical-center">
+        <ion-col size="4">
+          <label class="input-lable">Product Image <span class="red">*</span></label>
+          <div class="w-100 upload-box mt-10" (click)="browseImage.click()" [class.disabled]="allUploadedImages.length >= 6">
+            <div class="upload-file-container">
+              <p>Upload Images</p>
+              <!-- <p>OR</p>
+              <button class="browse-btn" (click)="triggerFileInput()">
+                Browse
+              </button> -->
+              <input #browseImage type="file" (change)="onFileSelected($event)" style="display:none;">
+            </div>
+          </div>
+          <div *ngIf="uploadImageErr" class="validField">Product image is required</div>
+        </ion-col>
+        <ion-col size="8">
+          <div class="imgCardContainer">
+            <div class="imgCard" *ngFor="let img of allUploadedImages; let i = index">
+              <div class="imgWrapper">
+                <img [src]="img.imageUrl" [alt]="img.imageUrl" />
+                <span class="material-icons close-icon" (click)="removeImage(i)">close</span>
+              </div>
+            </div>
+          </div>
+
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Product Name <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="productName" placeholder="Enter product name" formControlName="productName">
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['productName'].hasError('required')">
+            Product name is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Product Price <span class="red">*</span></label>
+          <div class="number_input">
+            <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+              <span class="country-code">&#8377;</span>
+              <input matInput type="number" name="productPrice" placeholder="Enter product price"
+                formControlName="productPrice">
+            </mat-form-field>
+          </div>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['productPrice'].hasError('required')">
+            Product price is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Brand Name <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="brandName" placeholder="Enter brand name" formControlName="brandName">
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['brandName'].hasError('required')">
+            Brand name is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Glass Material <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="glassMaterial" placeholder="Enter glass material" formControlName="glassMaterial">
+          </mat-form-field>
+          <div class="validField"
+            *ngIf="formSubmitted && addProductForm.controls['glassMaterial'].hasError('required')">
+            Glass material is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Strap Material <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="strapMaterial" placeholder="Enter strap material" formControlName="strapMaterial">
+          </mat-form-field>
+          <div class="validField"
+            *ngIf="formSubmitted && addProductForm.controls['strapMaterial'].hasError('required')">
+            Strap material is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Dial Color <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="dialColor" placeholder="Enter dial color" formControlName="dialColor">
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['dialColor'].hasError('required')">
+            Dial color is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Strap Color <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="strapColor" placeholder="Enter strap color" formControlName="strapColor">
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['strapColor'].hasError('required')">
+            Strap color is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Function <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="productFunction" placeholder="Enter product function"
+              formControlName="productFunction">
+          </mat-form-field>
+          <div class="validField"
+            *ngIf="formSubmitted && addProductForm.controls['productFunction'].hasError('required')">
+            Product function is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Collection <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="collection" placeholder="Enter Product collection" formControlName="collection">
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['collection'].hasError('required')">
+            Collection is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="2" size-xs="12">
+          <label class="input-lable">Category <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <mat-select class="font-regular" placeholder="Select category" name="category" formControlName="category">
+              <mat-option value="luxury">Luxury Watches</mat-option>
+              <mat-option value="smart">Smart Watches</mat-option>
+              <mat-option value="casual">Casual Watches</mat-option>
+              <mat-option value="sports">Sports Watches</mat-option>
+              <mat-option value="analog">Analog Watches</mat-option>
+              <mat-option value="digital">Digital Watches</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['category'].hasError('required')">
+            Category is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="2" size-xs="12">
+          <label class="input-lable">Gender <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <mat-select class="font-regular" placeholder="Select gender" name="gender" formControlName="gender">
+              <mat-option value="Male">Male</mat-option>
+              <mat-option value="Female">Female</mat-option>
+              <mat-option value="Unisex">Unisex </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['gender'].hasError('required')">
+            Gender is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="2" size-xs="12">
+          <label class="input-lable">Product Warranty Period <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <mat-select class="font-regular" placeholder="Select warranty period" name="productWarrantyPeriod"
+              formControlName="productWarrantyPeriod">
+              <mat-option value="threeMonth">3 Month</mat-option>
+              <mat-option value="sixMonth">6 Month</mat-option>
+              <mat-option value="oneYear">1 Year</mat-option>
+              <mat-option value="twoYear">2 Year</mat-option>
+              <mat-option value="threeYear">3 Year</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <div class="validField"
+            *ngIf="formSubmitted && addProductForm.controls['productWarrantyPeriod'].hasError('required')">
+            Product warranty period is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Case Shape <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="caseShape" placeholder="Enter case shape" formControlName="caseShape">
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['caseShape'].hasError('required')">
+            Case shape is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Case Material <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="caseMaterial" placeholder="Enter case material" formControlName="caseMaterial">
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['caseMaterial'].hasError('required')">
+            Case material is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Case Length <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="caseLength" placeholder="Enter case length" formControlName="caseLength">
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['caseLength'].hasError('required')">
+            Case length is required</div>
+        </ion-col>
+
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Case Width <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="caseWidth" placeholder="Enter case width color" formControlName="caseWidth">
+          </mat-form-field>
+          <div class="validField" *ngIf="formSubmitted && addProductForm.controls['caseWidth'].hasError('required')">
+            Case width is required</div>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+          <label class="input-lable">Case Thikeness <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+            <input matInput name="caseThikeness" placeholder="Enter case thikeness color"
+              formControlName="caseThikeness">
+          </mat-form-field>
+          <div class="validField"
+            *ngIf="formSubmitted && addProductForm.controls['caseThikeness'].hasError('required')">
+            Case thikeness is required</div>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size-sm="12" size-md="6" size-lg="6" size-xs="12">
+          <label class="input-lable">Product Description</label>
+          <mat-form-field class="w-100 mat-input-style mt-6">
+            <textarea matInput placeholder="Enter description" formControlName="productDescription" rows="5"></textarea>
+          </mat-form-field>
+        </ion-col>
+
+        <ion-col size-sm="12" size-md="6" size-lg="6" size-xs="12">
+          <label class="input-lable">Product Warranty Details <span class="red">*</span></label>
+          <mat-form-field class="w-100 mat-input-style mt-6">
+            <textarea matInput placeholder="Enter warranty details" formControlName="productWarrantyDetails" rows="5"></textarea>
+          </mat-form-field>
+          <div class="validField"
+            *ngIf="formSubmitted && addProductForm.controls['productWarrantyDetails'].hasError('required')">
+            Product warranty details is required</div>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col size="12">
+          <div class="addBtn">
+            <button *ngIf="!isShowUpdateBtn" (click)="addProduct()"> <span class="material-icons">add</span>Add</button>
+            <button *ngIf="isShowUpdateBtn" (click)="updateProduct()"> <span
+                class="material-icons edit_icon">edit</span>Update</button>
+          </div>
+        </ion-col>
+      </ion-row>
+    </form>
+  </div>
+</div>

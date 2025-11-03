@@ -1,0 +1,189 @@
+<div class="container-fluid">
+  <ion-row>
+    <ion-col size="12">
+      <div class="dashboard">Dashboard</div>
+    </ion-col>
+  </ion-row>
+  <ion-row>
+    <ion-col size-sm="12" size-md="4" size-lg="3" size-xs="12">
+      <mat-form-field class="mat-height40 mat-input-style w-100">
+        <mat-icon class="material-icons" matPrefix>search</mat-icon>
+        <input matInput type="search" placeholder="Search" [(ngModel)]="searchInput" (input)="searchData(searchInput)">
+      </mat-form-field>
+    </ion-col>
+
+    <ion-col size-sm="12" size-md="8" size-lg="9" size-xs="12">
+      <div class="btn-group">
+        <div class="btn_one">
+          <button routerLink="/seller/add-product"><span class="material-icons">add</span>Add Product</button>
+        </div>
+
+        <!-- <div class="btn_one" *ngIf="isAnyProductSelected()">
+          <button><span class="material-icons">visibility</span>View</button>
+        </div> -->
+
+        <div class="delete_btn" *ngIf="isAnyProductSelected()">
+          <button (click)="deleteProducts()"><span class="material-icons">delete</span>Delete</button>
+        </div>
+      </div>
+    </ion-col>
+  </ion-row>
+  <ion-row>
+    <ion-col size="12">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                <section class="mat-checkbox-style">
+                  <mat-checkbox [(ngModel)]="selectAllChecked" [checked]="selectAllChecked==true" value=true
+                    (change)="selectALLRecords($event)"></mat-checkbox>
+                </section>
+              </th>
+              <th>Product Image</th>
+              <th>Product Name</th>
+              <th>Product Price</th>
+              <th>Brand Name</th>
+              <th>Glass Material</th>
+              <th>Strap Material</th>
+              <th>Dial Color</th>
+              <th>Strap Color</th>
+              <th>Category</th>
+              <th>Gender</th>
+              <th>Product Function</th>
+              <th>Collection</th>
+              <th>Case Shape</th>
+              <th>Case Material</th>
+              <th>Case Length</th>
+              <th>Case Width</th>
+              <th>Case Thikeness</th>
+              <th>Warranty Period</th>
+              <th>Description</th>
+              <th>Warranty Details</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of getProductsData; let i = index">
+              <td>
+                <section class="mat-checkbox-style">
+                  <mat-checkbox [(ngModel)]="product.selected" (change)="selectSingleRecords()"></mat-checkbox>
+                </section>
+              </td>
+              <td><img class="product_image" src="{{product.productImages[0].imageUrl}}" alt="product image"></td>
+              <td>{{product.productName}}</td>
+              <td>{{product.productPrice | currency:'INR':'symbol'}}</td>
+              <td>{{product.brandName}}</td>
+              <td>{{product.glassMaterial}}</td>
+              <td>{{product.strapMaterial}}</td>
+              <td>{{product.dialColor}}</td>
+              <td>{{product.strapColor}}</td>
+              <td>{{product.category}}</td>
+              <td>{{product.gender}}</td>
+              <td>{{product.productFunction}}</td>
+              <td>{{product.productCollectionName}}</td>
+              <td>{{product.caseShape}}</td>
+              <td>{{product.caseMaterial}}</td>
+              <td>{{product.caseLength}}</td>
+              <td>{{product.caseWidth}}</td>
+              <td>{{product.caseThikeness}}</td>
+              <td>{{product.productWarrantyPeriod}}</td>
+              <td>{{product.productDescription || '-'}}</td>
+              <td>{{product.productWarrantyDetails}}</td>
+              <td><span class="material-icons cp" (click)="editProduct(product._id)">edit</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ion-col>
+  </ion-row>
+
+        <!-- <ion-row class="mt-10 ">
+        <ion-col size="2" *ngFor="let data of getProductsData; let i = index">
+          <div class="cardBox" >
+            <div class="productImg">
+              <img src="{{data.productImages[0].imageUrl}}" alt="product-image">
+            </div>
+            <div class="productInfo">
+              <div class="brandName">{{data.brandName}}</div>
+              <div class="productName">{{data.productName}}</div>
+              <div class="productPrice"><span>&#8377;&nbsp;</span>{{data.productPrice | number:'1.0-0' }}.00</div>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>  -->
+
+  <ion-row>
+    <ion-col size-sm="12" size-md="12" size-lg="12" size-xs="12">
+      <ul class="dt_pagination">
+        <div class="float-right pgintn">
+          <li class="fs-16">{{currentPage}}</li>
+          <span class="fs-14 font_regular p-10">of {{totalPages}}</span>
+          <li class="fs-24 cp" (click)="previousPage()"  [ngClass]="{ 'disableBtn': !allowPrevPage }">&lt;</li>
+          <li class="fs-24 cp" (click)="nextPage()"  [ngClass]="{ 'disableBtn': !allowNextPage }"> &gt;</li>
+        </div>
+      </ul>
+    </ion-col>
+  </ion-row>
+</div>
+
+<!-- const productSchema = new mongoose.Schema({
+    productImage: {
+        type: String,
+        required: [false, 'Product image is required'],
+    },
+    productName: {
+        type: String,
+        required: [true, 'Product name is requried'],
+        trim: true,
+    },
+    productPrice: {
+        type: String,
+        required: [true, 'Product price is requried'],
+    },
+    productColor: {
+        type: String,
+        required: [true, 'Product color is requried'],
+    },
+    category: {
+        type: String,
+        required: [true, 'Product category is requried'],
+        enum: ['Luxury Watches', 'Causal Watches', 'Smart Watches', 'Digital Watches', 'Men Watches', 'Women Watches'], // Customize categories
+    },
+    description: {
+        type: String,
+        required: [true, 'Product description is requried'],
+        trim: true,
+    },
+    brandName: {
+        type: String,
+        required: [true, 'Brand name is requried'],
+    },
+    gender: {
+        type: String,
+        required: [true, 'Gender is requried'],
+        enum: ['Male', 'Female', 'Other'],
+    },
+    material: {
+        type: String,
+        required: [true, 'Product material is requried'],
+    },
+    warrantyPeriod: {
+        type: String,
+        required: [true, 'Product warranty period is requried'], // e.g., "3 Months" "6 Months", "1 Year", "2 Year", "3 Year"
+    },
+    warrantyDetails: {
+        type: String,
+        required: [true, 'Product warranty details is requried'],
+    },
+    strapMaterial: {
+        type: String,
+        required: [true, 'Product strap material is requried'],
+    },
+    strapColor: {
+        type: String,
+        required: [true, 'Product strap color is requried'],
+    },
+}, {
+    timestamps: true,
+}); -->

@@ -1,0 +1,148 @@
+.container-fluid {
+    height: 78%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    background-image: url('../../../assets/watches_background.jpg');
+    padding: 4% 0%;
+}
+
+.headingText {
+    font-size: 22px;
+    text-align: center;
+    font-family: 'Poppins-SemiBold' !important;
+    padding-bottom: 30px;
+}
+
+.login-card {
+    background: var(--unnamed-color-ffffff) 0% 0% no-repeat padding-box;
+    background: #ffffff 0% 0% no-repeat padding-box;
+    box-shadow: 0px 4px 7px #00000029;
+    border-radius: 10px;
+    padding: 40px;
+    width: 30%;
+    // display: flex;
+    // justify-content: center;
+}
+
+.form_lable {
+    font-size: 15px;
+    font-family: 'Poppins-Regular' !important;
+}
+
+.number_input {
+    display: flex;
+    align-items: center;
+}
+
+.country-code {
+    position: absolute;
+    left: 10px;
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+    color: #555;
+    margin-top: 10px;
+}
+
+input {
+    padding-left: 40px;
+    width: 100%;
+    font-family: 'Poppins-Regular' !important;
+    font-size: 14px;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-radius: 0%;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.otp-container {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 20px;
+}
+
+.OtpButton {
+    outline: none;
+    border-radius: 7px;
+    padding: 10px 20px;
+    color: #FFFFFF;
+    height: 40px;
+    font-family: 'Poppins-SemiBold' !important;
+    width: 200px;
+    box-shadow: 0px 3px 6px #00000029;
+    font-size: 14px;
+    background: #000;
+}
+
+.otp-input {
+    width: 100%;
+    padding: 2px 0;
+    font-size: 16px;
+    text-align: center;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.otp-input:focus {
+    border-bottom-color: #3880ff;
+    box-shadow: 0 2px 0 0 #3880ff;
+}
+
+
+.number-info {
+    text-align: center;
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+}
+
+.userPhoneNumber {
+    font-family: 'Poppins-SemiBold' !important;
+}
+
+.changeNumber {
+    color: blue;
+    font-size: 12px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.resend-code {
+    margin-top: 10px;
+    font-size: 12px;
+    font-family: 'Poppins-Regular' !important;
+    text-align: center;
+}
+
+.resend-code span {
+    color: blue;
+    cursor: pointer;
+}
+
+.create-account {
+    margin-top: 20px;
+    font-size: 12px;
+    font-family: 'Poppins-Regular' !important;
+    text-align: center;
+}
+
+.create-account span {
+    color: blue;
+    cursor: pointer;
+}
+
+.inputError{
+    font-size: 12px;
+     font-family: 'Poppins-Regular' !important;
+     color: red;
+     margin-top: 10px;
+}

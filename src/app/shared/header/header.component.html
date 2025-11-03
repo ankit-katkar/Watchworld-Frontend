@@ -1,0 +1,52 @@
+<div class="bg_Black container-fluid">
+  <div class="header-container">
+      <div class="header">
+    <ion-row>
+      <ion-col size-sm="2" size-md="2" size-lg="3" size-xs="2">
+        <div class="white font_bold logoText" (click)="goToHome()">WatchWorld</div>
+      </ion-col>
+      <ion-col size-sm="5" size-md="5" size-lg="5" size-xs="5">
+        <mat-form-field class="mat-height40 mat-input-style searchInput" *ngIf="hideContentForSeller">
+          <mat-icon matPrefix>search</mat-icon>
+          <input matInput type="search" placeholder="Search">
+        </mat-form-field>
+      </ion-col>
+      <ion-col size-sm="4" size-md="4" size-lg="4" size-xs="4">
+        <div class="menuItem">
+          <div class="homeMenuTab" (click)="onClickRedirectToHome()">
+          <span class="material-symbols-outlined">home</span>
+            <div>Home</div>
+          </div>
+          <div class="profile" (click)="onClickShowProfilePopup()">
+            <span class="material-icons">account_circle</span>
+            <div *ngIf="!userName">Profile</div>
+            <div *ngIf="userName">{{userName}}</div>
+          </div>
+          <div class="shpingCart" (click)="onClickRedirectToCart()">
+            <span class="material-icons">shopping_cart</span>
+            <div>Cart({{cartItemCount || 0}})</div>
+          </div>
+          <div class="seller" (click)="isSellerLogin()">
+            <span class="material-icons">storefront</span>
+            <div *ngIf="checkIsSeller == 'false' || checkIsSeller == undefined">Become a seller</div>
+            <div *ngIf="checkIsSeller == 'true'">Seller Home</div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </div>
+  </div>
+</div>
+
+<div *ngIf="isShowNotificaionPopup" class="profilePopup">
+  <div class="profilePopupContent">
+    <div class="loginBtn" >
+      <button *ngIf="!userName" (click)="isUserLogin()">Login</button>
+      <div class="userName" *ngIf="userName">Hello {{userName}}</div>
+    </div>
+    <div class="hr"></div>
+    <div class="Order"> <span class="material-icons">shopping_cart</span> <span>Order</span></div>
+    <div class="Wishlist" (click)="onClickRedirectToWishlist()"> <span class="material-icons">favorite</span>Wishlist</div>
+    <div class="logout" (click)="Logout()"> <span class="material-icons">logout</span> <span>Logout</span></div>
+  </div>
+</div>

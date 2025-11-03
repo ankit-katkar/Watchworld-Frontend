@@ -1,0 +1,10 @@
+.select-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem; /* spacing between columns */
+}
+
+.select-box {
+  flex: 1 1 22%; /* Adjust width to ~25% minus gap */
+  min-width: 200px; /* prevent from shrinking too small */
+}

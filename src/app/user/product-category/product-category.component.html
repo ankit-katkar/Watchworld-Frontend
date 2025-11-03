@@ -1,0 +1,181 @@
+<div class="container-fluid">
+  <ion-row>
+    <ion-col size="2" style="border-right: 1px solid rgb(226, 226, 226);">
+      <div class="fixed-content">
+        <div class="routerName">Home > {{routeName}} </div>
+        <div class="filter-content">
+          <div>
+            <mat-form-field class="w-100 mat-height40 mat-input-style mt-6">
+              <mat-select class="font-regular" placeholder="Sort By" name="sortBy"
+                (ngModelChange)="onSelectSorting($event)" [(ngModel)]="sortBy">
+                <mat-option value="high-to-low">High-To-Low</mat-option>
+                <mat-option value="low-to-high">Low-To-High</mat-option>
+                <mat-option value="new-arrivals">New Arrivals</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="filterBy">
+            <p class="vertical-center"><span class="material-icons mr-10">filter_list</span> Filter By</p>
+            <p class="cp" (click)="clearAllFilter()">Clear all</p>
+          </div>
+          <div class="showPriceCount">
+            <span>&#8377; {{ minPrice }}</span>
+            To
+            <span>&#8377; {{ maxPrice >= 50000 ? '50000+' : maxPrice }}</span>
+          </div>
+
+          <div class="priceSlider">
+            <mat-slider [min]="0" [max]="50000" [step]="500" thumbLabel [displayWith]="formatLabel"
+              class="custom-slider">
+              <input matSliderStartThumb type="range" [(ngModel)]="minPrice" (change)="onChangeMinPrice(minPrice)">
+              <input matSliderEndThumb type="range" [(ngModel)]="maxPrice" (change)="onChangeMaxPrice(maxPrice)">
+            </mat-slider>
+          </div>
+
+          <div>
+            <ion-accordion-group>
+              <ion-accordion value="first">
+                <ion-item slot="header" color="light">
+                  <ion-label>Gender</ion-label>
+                </ion-item>
+                <div slot="content">
+                  <div class="mat-checkbox-style gender-filter" *ngFor="let list of getGenderFilterList">
+                    <mat-checkbox (change)="onSelectGender()" [(ngModel)]="list.selected">{{list.gender}}</mat-checkbox>
+                  </div>
+                </div>
+              </ion-accordion>
+              <ion-accordion value="second">
+                <ion-item slot="header" color="light">
+                  <ion-label>Strap Material</ion-label>
+                </ion-item>
+                <div slot="content">
+                  <div class="mat-checkbox-style gender-filter" *ngFor="let list of getStrapMaterialFilterList">
+                    <mat-checkbox (change)="onSelectStrapMaterial()"
+                      [(ngModel)]="list.selected">{{list.strapMaterial}}</mat-checkbox>
+                  </div>
+                </div>
+              </ion-accordion>
+              <ion-accordion value="third">
+                <ion-item slot="header" color="light">
+                  <ion-label>Glass Material</ion-label>
+                </ion-item>
+                <div slot="content">
+                  <div class="mat-checkbox-style gender-filter" *ngFor="let list of getGlassMaterialFilteList">
+                    <mat-checkbox (change)="onSelectGlassMaterial()"
+                      [(ngModel)]="list.selected">{{list.glassMaterial}}</mat-checkbox>
+                  </div>
+                </div>
+              </ion-accordion>
+              <ion-accordion value="fourth">
+                <ion-item slot="header" color="light">
+                  <ion-label>Brand</ion-label>
+                </ion-item>
+                <div slot="content">
+                  <div class="mat-checkbox-style gender-filter" *ngFor="let list of getBrandFilterList">
+                    <mat-checkbox (change)="onSelectBrand()"
+                      [(ngModel)]="list.selected">{{list.brandName}}</mat-checkbox>
+                  </div>
+                </div>
+              </ion-accordion>
+              <ion-accordion value="fifth">
+                <ion-item slot="header" color="light">
+                  <ion-label>Strap Color</ion-label>
+                </ion-item>
+                <div slot="content">
+                  <div class="mat-checkbox-style gender-filter" *ngFor="let list of getStrapColorFilterList">
+                    <mat-checkbox (change)="onSelectedStrapColor()"
+                      [(ngModel)]="list.selected">{{list.strapColor}}</mat-checkbox>
+                  </div>
+                </div>
+              </ion-accordion>
+              <ion-accordion value="sixth">
+                <ion-item slot="header" color="light">
+                  <ion-label>Dial Color</ion-label>
+                </ion-item>
+                <div slot="content">
+                  <div class="mat-checkbox-style gender-filter" *ngFor="let list of getDialColorFilterList">
+                    <mat-checkbox (change)="onSelectedDialColor()"
+                      [(ngModel)]="list.selected">{{list.dialColor}}</mat-checkbox>
+                  </div>
+                </div>
+              </ion-accordion>
+              <ion-accordion value="seventh">
+                <ion-item slot="header" color="light">
+                  <ion-label>Function</ion-label>
+                </ion-item>
+                <div slot="content">
+                  <div class="mat-checkbox-style gender-filter" *ngFor="let list of getFunctionFilterList">
+                    <mat-checkbox (change)="onSelectedFunction()"
+                      [(ngModel)]="list.selected">{{list.productFunction}}</mat-checkbox>
+                  </div>
+                </div>
+              </ion-accordion>
+              <ion-accordion value="eigth">
+                <ion-item slot="header" color="light">
+                  <ion-label>Collection</ion-label>
+                </ion-item>
+                <div slot="content">
+                  <div class="mat-checkbox-style gender-filter" *ngFor="let list of getCollectionFilterList">
+                    <mat-checkbox (change)="onSelectedCollection()"
+                      [(ngModel)]="list.selected">{{list.productCollectionName}}</mat-checkbox>
+                  </div>
+                </div>
+              </ion-accordion>
+              <ion-accordion value="nineth">
+                <ion-item slot="header" color="light">
+                  <ion-label>Dial Shape</ion-label>
+                </ion-item>
+                <div slot="content">
+                  <div class="mat-checkbox-style gender-filter" *ngFor="let list of getDialShapeFilterList">
+                    <mat-checkbox (change)="onSelectedDialShape()"
+                      [(ngModel)]="list.selected">{{list.caseShape}}</mat-checkbox>
+                  </div>
+                </div>
+              </ion-accordion>
+              <ion-accordion value="tenth">
+                <ion-item slot="header" color="light">
+                  <ion-label>Warranty Period</ion-label>
+                </ion-item>
+                <div slot="content">
+                  <div class="mat-checkbox-style gender-filter" *ngFor="let list of getWarrantyPeriodFilterList">
+                    <mat-checkbox (change)="onSelectedWarrantyPeriod()"
+                      [(ngModel)]="list.selected">{{list.productWarrantyPeriod}}</mat-checkbox>
+                  </div>
+                </div>
+              </ion-accordion>
+            </ion-accordion-group>
+          </div>
+        </div>
+        <div>
+          <button class="applyFilterBtn" (click)="getfilterDataByCategory()">Apply Filter</button>
+        </div>
+      </div>
+    </ion-col>
+    <ion-col size="10" class="productList">
+      <ion-row>
+        <ion-col size="3" *ngFor="let data of getProductsData; let i = index">
+          <div class="cardBox">
+            <div class="addeishlistItemIcon">
+              <div *ngIf="!data?.isFavourite" (click)="onClickAddWishlist(data._id, data.productImages[0].imageUrl, data.productImages[0].imageName, data.brandName, data.productName, data.productPrice)">
+              <span class="material-icons favoriteIcon">favorite_border</span>
+              </div>
+              <div *ngIf="data?.isFavourite" (click)="removeProductFromWishlist(data._id)">
+              <span class="material-icons activeFavoriteIcon">favorite</span>
+              </div> 
+            </div>
+            <div class="card-content">
+              <div class="productImg">
+                <img (click)="onClickViewProductDetails(data._id)" src="{{data.productImages[0].imageUrl}}" alt="">
+              </div>
+              <div class="productInfo" (click)="onClickViewProductDetails(data._id)">
+                <div class="brandName">{{data.brandName}}</div>
+                <div class="productName">{{data.productName}}</div>
+                <div class="productPrice"><span>&#8377;&nbsp;</span>{{data.productPrice | number:'1.0-0' }}.00</div>
+              </div>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+</div>

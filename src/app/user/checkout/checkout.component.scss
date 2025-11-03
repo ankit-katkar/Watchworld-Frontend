@@ -1,0 +1,224 @@
+.container {
+    padding: 10px 20px;
+}
+
+.pathUrl {
+    font-size: 12px;
+    color: gray;
+}
+
+.card-process {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.card-process-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+}
+
+.material-icons {
+    font-size: 24px;
+    vertical-align: middle;
+}
+
+.checkBorder {
+    border: 1px dashed rgb(199, 199, 199);
+    width: 200px;
+}
+
+.checkActive {
+    color: rgb(88, 88, 248);
+}
+
+.checkInActive {
+    color: #333;
+
+}
+
+.content-box,
+.bullingCard {
+    padding: 10px 20px;
+    border: 1px solid #ebebeb;
+    border-radius: 4px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.input-lable {
+    font-size: 13px;
+    font-family: 'Poppins-SemiBold' !important;
+    margin-top: 10px;
+}
+
+.orderSummary,
+.orderValue,
+.orderShipping,
+.orderGrandTotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hr {
+    border-bottom: 1px solid #ebebeb;
+}
+
+.orderSummary p {
+    font-size: 14px;
+    font-family: 'Poppins-SemiBold' !important;
+    margin-top: 10px;
+    padding: 0px 10px 0px 10px;
+}
+
+.orderValue {
+    margin-top: 16px;
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+    color: gray;
+    padding: 0px 10px 0px 10px;
+}
+
+.orderShipping p {
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+    color: gray;
+    padding: 0px 10px 0px 10px;
+}
+
+.orderGrandTotal {
+    margin-top: 16px;
+    font-family: 'Poppins-Bold' !important;
+    font-size: 14px;
+    padding: 0px 10px 0px 10px;
+}
+
+.checkoutBtn {
+    margin-top: 20px;
+}
+
+.checkoutBtn button {
+    font-size: 14px;
+    font-family: 'Poppins-Medium' !important;
+    background-color: #000;
+    color: #fff;
+    width: 100%;
+    border-radius: 4px;
+    padding: 20px 20px;
+}
+
+.bullingCard {
+    position: sticky;
+    top: 20px;
+}
+
+.cardBox {
+    background: var(--unnamed-color-ffffff) 0% 0% no-repeat padding-box;
+    background: #ffffff 0% 0% no-repeat padding-box;
+    box-shadow: 0px 3px 6px #00000029;
+    border-radius: 10px;
+    padding: 10px 40px;
+    margin-top: 10px;
+}
+
+.userName {
+    font-size: 14px;
+    font-family: 'Poppins-Medium' !important;
+}
+
+.userContact {
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+    margin-top: 6px;
+}
+
+.payment-method-container {
+    padding: 20px 0px;
+    border-bottom: 1px solid rgb(216, 216, 216);
+    width: 90%;
+}
+
+.payment-method-container:last-child {
+    border-bottom: none;
+}
+
+.UPI-containt {
+    display: flex;
+    align-items: center;
+}
+
+.content-info-box {
+    margin-left: 10px;
+    display: flex;
+}
+
+.content-info {
+    margin-left: 10px;
+}
+
+.payment-method-name{
+    font-size: 14px;
+    font-family: 'Poppins-Regular' !important;
+}
+
+.payment-method-info{
+    font-size: 12px;
+    font-family: 'Poppins-Regular' !important;
+    color: gray;
+}
+
+.selected-payment-method-container{
+    padding: 0px 20px;
+    margin-top: 20px;
+}
+
+
+.verifyUpiPaymentBtn{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.verifyUpiPaymentBtn button{
+    padding: 4% 10%;
+    font-size: 14px;
+    font-family: 'Poppins-Medium' !important;
+    border-radius: 6px;
+    background-color: #000;
+    color: #fff;
+}
+
+.Br-1{
+     border-right: 1px solid rgb(216, 216, 216);
+    padding: 10px 0px;
+    height: 90%;
+    margin-top: 20px;
+} 
+
+.selectedNetBankingMethod{
+       padding: 0px 10px;
+    margin-top: 20px;
+}
+
+.bank-Name-container{
+     padding: 10px 0px;
+    border-bottom: 1px solid rgb(216, 216, 216);
+    width: 90%;
+}
+
+.validField{
+    color: red;
+    font-size: 12px;
+    font-family: 'Poppins-Regular' !important;
+}
+
+.disabled-btn {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
