@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Config } from 'src/app/app-constant';
 import { HttpService } from 'src/app/services/http/http.service';
@@ -8,7 +8,7 @@ import { HttpService } from 'src/app/services/http/http.service';
   templateUrl: './product-category.component.html',
   styleUrls: ['./product-category.component.scss'],
 })
-export class ProductCategoryComponent implements OnInit {
+export class ProductCategoryComponent implements OnInit, AfterViewInit {
   routeName: any;
   getProductsData: any = [];
 
@@ -42,13 +42,16 @@ export class ProductCategoryComponent implements OnInit {
     private config: Config) { }
 
   ngOnInit() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
     this.loggedInUserId = localStorage.getItem('loggedInUserId')
 
     this.getRouteName();
     this.filterData();
     this.getfilterDataByCategory();
   }
+
+  ngAfterViewInit() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
   getRouteName() {
     const routeName = this.activatedRoute.snapshot.params['category'];

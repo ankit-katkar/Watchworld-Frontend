@@ -12,7 +12,6 @@ import { ProductService } from 'src/app/services/product/product.service';
 export class DashboardComponent implements OnInit {
   currentPage: any = 1;
   totalPages: any
-  totalNoOfPages: any;
   selectAllChecked: any;
   searchInput: any;
   allowNextPage: boolean = false;
@@ -48,7 +47,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getProductData() {
-    this.httpservice.callGetService(this.config.getProduct + '?page=' + this.currentPage + '&limit=' + 25 + '&sortBy=' + 'createdAt' + '&sortOn=' + 'desc' + '&searchProduct=' + this.searchString).subscribe((result: any) => {
+    this.httpservice.callGetService(this.config.getProduct + '?page=' + this.currentPage + '&limit=' + 25 + '&searchProduct=' + this.searchString).subscribe((result: any) => {
       this.totalPages = result.data.totalPages;
       this.allowNextPage = result.data.hasNextPage;
       this.allowPrevPage = result.data.hasPrevPage;
@@ -64,8 +63,8 @@ export class DashboardComponent implements OnInit {
   }
 
   nextPage() {
-    if (this.currentPage < this.totalNoOfPages) {
-      this.currentPage += 1;
+    if (this.currentPage < this.totalPages) {
+      this.currentPage +=1;
       this.getProductData();
     }
   }
@@ -99,7 +98,7 @@ export class DashboardComponent implements OnInit {
   }
 
   searchData(data: any) {
-    this.currentPage = 0;
+    this.currentPage = 1;
     this.searchString = data;
     if (data == '') {
       this.searchString = null;

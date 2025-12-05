@@ -168,28 +168,30 @@ export class AddProductComponent implements OnInit {
   }
 
   updateProduct() {
+    console.warn('upload images', this.allUploadedImages);
+    
     const payload = {
       'productImages': this.allUploadedImages,
-      'imageName': this.fileName,
-      'productName': this.addProductForm.value.productName,
-      'productPrice': this.addProductForm.value.productPrice,
-      'brandName': this.addProductForm.value.brandName,
-      'glassMaterial': this.addProductForm.value.glassMaterial,
-      'strapMaterial': this.addProductForm.value.strapMaterial,
-      'dialColor': this.addProductForm.value.dialColor,
-      'strapColor': this.addProductForm.value.strapColor,
-      'category': this.addProductForm.value.category,
-      'gender': this.addProductForm.value.gender,
-      'productFunction': this.addProductForm.value.productFunction,
-      'productCollectionName': this.addProductForm.value.collection,
-      'caseShape': this.addProductForm.value.caseShape,
-      'caseMaterial': this.addProductForm.value.caseMaterial,
-      'caseLength': this.addProductForm.value.caseLength,
-      'caseWidth': this.addProductForm.value.caseWidth,
-      'caseThikeness': this.addProductForm.value.caseThikeness,
-      'productWarrantyPeriod': this.addProductForm.value.productWarrantyPeriod,
-      'productDescription': this.addProductForm.value.productDescription,
-      'productWarrantyDetails': this.addProductForm.value.productWarrantyDetails
+        'imageName': this.fileName,
+        'productName': this.addProductForm.value.productName,
+        'productPrice': this.addProductForm.value.productPrice,
+        'brandName': this.addProductForm.value.brandName,
+        'glassMaterial': this.addProductForm.value.glassMaterial,
+        'strapMaterial': this.addProductForm.value.strapMaterial,
+        'dialColor': this.addProductForm.value.dialColor,
+        'strapColor': this.addProductForm.value.strapColor,
+        'category': this.addProductForm.value.category,
+        'gender': this.addProductForm.value.gender,
+        'productFunction': this.addProductForm.value.productFunction,
+        'productCollectionName': this.addProductForm.value.collection,
+        'caseShape': this.addProductForm.value.caseShape,
+        'caseMaterial': this.addProductForm.value.caseMaterial,
+        'caseLength': this.addProductForm.value.caseLength,
+        'caseWidth': this.addProductForm.value.caseWidth,
+        'caseThikeness': this.addProductForm.value.caseThikeness,
+        'productWarrantyPeriod': this.addProductForm.value.productWarrantyPeriod,
+        'productDescription': this.addProductForm.value.productDescription,
+        'productWarrantyDetails': this.addProductForm.value.productWarrantyDetails
     }
     this.httpService.callPutService(this.config.updateProduct + this.productId, payload).subscribe((result) => {
       this.showBrowseBtn = false;
